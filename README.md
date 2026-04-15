@@ -19,6 +19,7 @@ A KDE Plasma 6 panel widget for monitoring and toggling systemd services from th
 ### Via kpackagetool (recommended)
 
 ```bash
+git clone https://github.com/lrbrwnn1/com.rex.servicetoggle
 kpackagetool6 --type Plasma/Applet --install com.rex.servicetoggle
 ```
 

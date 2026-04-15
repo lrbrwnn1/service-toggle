@@ -8,7 +8,7 @@
         "License": "GPL-2.0-or-later",
         "Name": "Service Toggle",
         "Version": "1.0.0",
-        "Website": "https://github.com/YOURUSERNAME/com.rex.servicetoggle"
+        "Website": "https://github.com/lrbrwnn1/com.rex.servicetoggle"
     },
     "KPackageStructure": "Plasma/Applet",
     "X-Plasma-API-Minimum-Version": "6.0"
