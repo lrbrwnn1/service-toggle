@@ -34,7 +34,19 @@ Then right-click the panel → Add Widgets → search for **Service Toggle**.
 
 ## Configuration
 
-Open the widget settings to add services. Each entry takes:
+Open the widget settings and click **Add Service…** to browse every installed
+system and user service. Search by name or description, filter by scope, and
+click a service to add it with its name, unit and scope filled in.
+
+Two filters are on by default:
+
+- **Hide OS services** hides core system and desktop-session plumbing
+  (`systemd-*`, dbus, NetworkManager, pipewire, …). The name patterns are in
+  `osPatterns` in `contents/ui/ConfigPage.qml`.
+- **Hide helper units** hides static, alias, generated and masked units. Units
+  you wrote yourself (under `/etc/systemd` or `~/.config/systemd`) are always shown.
+
+Use **Enter Manually…** to type a unit that isn't listed. Each entry takes:
 
 | Field | Required | Description |
 |-------|----------|-------------|
