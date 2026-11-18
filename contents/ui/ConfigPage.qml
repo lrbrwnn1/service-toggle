@@ -59,12 +59,14 @@ Item {
             unitField.text = ""
             iconField.text = ""
             urlField.text  = ""
+            userScopeBox.checked = false
         } else {
             var svc = services[index]
             nameField.text = svc.name ?? ""
             unitField.text = svc.unit ?? ""
             iconField.text = svc.icon ?? ""
             urlField.text  = svc.url  ?? ""
+            userScopeBox.checked = svc.scope === "user"
         }
         editDialog.open()
     }
@@ -125,7 +127,7 @@ Item {
                                     font.weight: Font.Medium
                                 }
                                 QQC2.Label {
-                                    text: modelData.unit + (modelData.url ? "  ·  " + modelData.url : "")
+                                    text: modelData.unit + (modelData.scope === "user" ? " (user)" : "") + (modelData.url ? "  ·  " + modelData.url : "")
                                     font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.85
                                     opacity: 0.6
                                     elide: Text.ElideRight
@@ -175,7 +177,8 @@ Item {
                 name: nameField.text.trim() || unitField.text.trim(),
                 unit: unitField.text.trim(),
                 icon: iconField.text.trim() || "server-database",
-                url:  urlField.text.trim()
+                url:  urlField.text.trim(),
+                scope: userScopeBox.checked ? "user" : "system"
             })
         }
 
@@ -228,6 +231,12 @@ Kirigami.FormLayout {
         Kirigami.FormData.label: "URL:"
         placeholderText: "http://localhost:8080 (optional)"
         Layout.fillWidth: true
+    }
+
+    QQC2.CheckBox {
+        id: userScopeBox
+        Kirigami.FormData.label: "Scope:"
+        text: "User service (systemctl --user)"
     }
 }
 }

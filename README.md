@@ -42,6 +42,7 @@ Open the widget settings to add services. Each entry takes:
 | Unit  | Yes | systemd unit name, e.g. `nginx.service` |
 | Icon  | No  | KDE icon name, e.g. `server-database` |
 | URL   | No  | Web interface URL — adds a link button in the popup |
+| Scope | No  | Tick "User service" for units run by `systemctl --user` (no polkit prompt) |
 
 ## Permissions
 

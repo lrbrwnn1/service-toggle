@@ -35,9 +35,18 @@ PlasmoidItem {
         return "/org/freedesktop/systemd1/unit/" + result
     }
 
+    // System services live on the system bus; entries with "scope": "user" are
+    // units of the user's own systemd instance, reached over the session bus.
+    function busFor(unit) {
+        for (var i = 0; i < services.length; i++)
+            if (services[i].unit === unit && services[i].scope === "user")
+                return DBus.SessionBus
+        return DBus.SystemBus
+    }
+
     // Queries the ActiveState of a unit over D-Bus and updates activeStates
     function queryState(unit) {
-        const reply = DBus.SystemBus.asyncCall({
+        const reply = busFor(unit).asyncCall({
             service: "org.freedesktop.systemd1",
             path: unitToPath(unit),
             iface: "org.freedesktop.DBus.Properties",
@@ -88,7 +97,7 @@ PlasmoidItem {
         setActiveState(unit, !active)
         const member = active ? "StopUnit" : "StartUnit"
 
-        const reply = DBus.SystemBus.asyncCall({
+        const reply = busFor(unit).asyncCall({
             service: "org.freedesktop.systemd1",
             path: "/org/freedesktop/systemd1",
             iface: "org.freedesktop.systemd1.Manager",
